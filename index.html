@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>0</title>
+</head>
+<body style="background:#0000AA;color:#FFFFFF;font-family:'Courier New',monospace;margin:0;font-size:24px">
+  <div id="screen"></div>
+
+  <script>
+    const screen = document.getElementById('screen');
+
+    function render() {
+      const h = location.hash;
+
+      if (h === '#01' || h === '#03' || h === '#04') {
+        screen.innerHTML = `<div style="display:grid;place-items:center;height:100vh"><p>тут ниче нету!</p></div>`;
+      } else {
+        screen.innerHTML = `
+          <div style="padding:40px;line-height:1.8">
+            <p>0</p><br>
+            <p><a href="#01" style="color:#FFFFFF;text-decoration:none">01</a></p>
+            <p><a href="https://github.io" style="color:#FFFFFF;text-decoration:none">02</a></p>
+            <p><a href="#03" style="color:#FFFFFF;text-decoration:none">03</a></p>
+            <p><a href="#04" style="color:#FFFFFF;text-decoration:none">04</a></p>
+          </div>`;
+      }
+    }
+
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>
